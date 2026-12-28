@@ -23,7 +23,7 @@ namespace SchoolProject.Infrustructure.Repositories
         #region Handlers Functions
         public async Task<List<Student>> GetAllStudentsAsync()
         {
-            return await _context.Students.ToListAsync();
+            return await _context.Students.Include(x=>x.Department).ToListAsync();
         }
 
         #endregion

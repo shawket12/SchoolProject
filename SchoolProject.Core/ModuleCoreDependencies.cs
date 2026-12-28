@@ -11,7 +11,10 @@ namespace SchoolProject.Core
     {
         public static IServiceCollection AddCoreDependencies(this IServiceCollection services)
         {
+            //configure MediatR
             services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(ModuleCoreDependencies).Assembly));
+            //configure AutoMapper
+            services.AddAutoMapper(typeof(ModuleCoreDependencies).Assembly);
             return services;
         }
     }
